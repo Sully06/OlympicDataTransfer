@@ -1,0 +1,91 @@
+﻿@model DataTransferApp.ViewModels.HomeViewModel
+
+@{
+    //using ViewBag for simple page level data
+    ViewBag.Title = "Data Transfer Assignment";
+}
+
+<style>
+    /*simple layout to put sidebar on left and content on right*/
+    .page-container { display: flex; font-family: Arial, sans-serif; }
+    .sidebar { width: 250px; padding: 20px; border-right: 1px solid #ccc; background-color: #f9f9f9; }
+    .content { flex-grow: 1; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-content: flex-start; }
+    .filter-section { margin-bottom: 30px; }
+    .filter-section h3 { margin-bottom: 10px; font-size: 16px; }
+    .filter-section ul { list-style-type: none; padding: 0; }
+    .filter-section li { margin-bottom: 5px; }
+
+    /*flag styling*/
+    .flag-card { width: 120px; text-align: center; }
+    .flag-card img { width: 100px; height: 60px; object-fit: cover; border: 1px solid #ccc; cursor: pointer; }
+</style>
+
+<h2>@ViewBag.Title</h2>
+
+<div class="page-container">
+
+    <div class="sidebar">
+        <div class="filter-section">
+            <h3>Filter by Game</h3>
+            <ul>
+                @foreach (string gameOption in Model.Games)
+                {
+                    <li>
+                        <a href="@Url.Action("Index", new { game = gameOption, category = Model.SelectedCategory })">
+                            @if (Model.SelectedGame == gameOption)
+                            {
+                                <strong>@gameOption</strong>
+                            }
+                            else
+                            {
+
+                                @gameOption
+                            }
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="filter-section">
+            <h3>Filter by Category</h3>
+            <ul>
+                @foreach (string categoryOption in Model.Categories)
+                {
+                    <li>
+                        <a href="@Url.Action("Index", new { game = Model.SelectedGame, category = categoryOption })">
+                            @if (Model.SelectedCategory == categoryOption)
+                            {
+                                <strong>@categoryOption</strong>
+                            }
+                            else
+                            {
+
+                                @categoryOption
+                            }
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="content">
+        @if (Model.Countries.Count == 0)
+        {
+            <p>No countries match the selected filters.</p>
+        }
+        else
+        {
+            foreach (DataTransferApp.Models.CountryInfo country in Model.Countries)
+            {
+                <div class="flag-card">
+                    <img src="@country.FlagUrl"
+                         alt="@country.Name Flag"
+                         title="Name: @country.Name&#10;Game: @country.Game&#10;Category: @country.Category" />
+                    <p>@country.Name</p>
+                </div>
+            }
+        }
+    </div>
+</div>>
